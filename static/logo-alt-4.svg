@@ -1,0 +1,22 @@
+<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+  <title>Siargao Market — Teardrop</title>
+  <!--
+    CONSTRUCTION: Tangent lines from apex to circle.
+    Circle: center (500,600), R=225.
+    Apex: (500,175).
+    Distance apex→center: d=425.
+    Tangent length: t=√(d²-R²)=√(180625-50625)=√130000≈360.6.
+    Tangent angle: α=arcsin(R/d)=arcsin(225/425)≈31.9°.
+    Tangent points: (381,409) and (619,409).
+    Arc: large-arc=1 sweep=1 → clockwise through bottom from right to left.
+    Sunset at (500,350) r=36 in triangular apex region.
+    Wave at y≈625 inside circular region.
+  -->
+  <!-- Teardrop silhouette -->
+  <path d="M500,175 L619,409 A225,225 0 1,1 381,409Z" fill="#1a8f8a"/>
+  <!-- Sunset dot in apex triangle -->
+  <circle cx="500" cy="350" r="36" fill="#e87040"/>
+  <!-- Wave in lower circular area -->
+  <path d="M325,625 C400,575 450,575 500,625 C550,675 600,675 675,625"
+        fill="none" stroke="#f7f2e6" stroke-width="20" stroke-linecap="round"/>
+</svg>

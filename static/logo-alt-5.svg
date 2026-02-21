@@ -1,0 +1,21 @@
+<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+  <title>Siargao Market — Market Tent</title>
+  <!--
+    CONSTRUCTION: Isosceles triangle (market canopy/tent).
+    Apex: (500,175). Base: (175,725)–(825,725).
+    Height=550. Base=650. Ratio h/b=550/650≈0.846.
+    φ-positioned sunset: 550-550/φ≈210 from top → y=175+210=385.
+    Wave at y≈575 (triangle width there: 264..736, verified via interpolation).
+    Two stall legs extend below base, stroke-width=36.
+  -->
+  <!-- Tent canopy -->
+  <path d="M500,175 L825,725 L175,725Z" fill="#1a8f8a"/>
+  <!-- Sunset at golden section of height -->
+  <circle cx="500" cy="385" r="48" fill="#e87040"/>
+  <!-- Wave inside tent -->
+  <path d="M264,575 C370,525 430,525 500,575 C570,625 630,625 736,575"
+        fill="none" stroke="#f7f2e6" stroke-width="20" stroke-linecap="round"/>
+  <!-- Market stall legs -->
+  <line x1="275" y1="725" x2="275" y2="875" stroke="#0e6b63" stroke-width="36" stroke-linecap="round"/>
+  <line x1="725" y1="725" x2="725" y2="875" stroke="#0e6b63" stroke-width="36" stroke-linecap="round"/>
+</svg>

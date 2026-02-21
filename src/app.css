@@ -1,0 +1,68 @@
+:root {
+  --color-ocean: #1a8f8a;
+  --color-ocean-light: #d4f5f0;
+  --color-ocean-dark: #0e6b63;
+  --color-ocean-subtle: rgba(26, 143, 138, 0.06);
+  --color-sand: #f7f2e6;
+  --color-sand-dark: #d6c9a8;
+  --color-sunset: #e87040;
+  --color-palm: #2d7a4f;
+  --color-sky: #5bb8d4;
+  --color-driftwood: #8b7355;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-bg: #faf8f4;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-card: 0 1px 3px rgba(139, 115, 85, 0.08), 0 1px 2px rgba(139, 115, 85, 0.04);
+  --shadow-hover: 0 4px 12px rgba(139, 115, 85, 0.12);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+a {
+  color: var(--color-ocean);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

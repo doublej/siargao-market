@@ -1,0 +1,12 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <title>Siargao Market</title>
+  <!-- Wave-canopy: a single flowing curve that reads as ocean wave AND market stall roof -->
+  <path d="M12 62 C12 62, 30 18, 60 18 C78 18, 88 42, 108 42" fill="none" stroke="#1a8f8a" stroke-width="10" stroke-linecap="round"/>
+  <!-- Sunset dot nestled in the wave dip -->
+  <circle cx="84" cy="28" r="8" fill="#e87040"/>
+  <!-- Market stall legs -->
+  <line x1="28" y1="58" x2="28" y2="88" stroke="#0e6b63" stroke-width="8" stroke-linecap="round"/>
+  <line x1="92" y1="52" x2="92" y2="88" stroke="#0e6b63" stroke-width="8" stroke-linecap="round"/>
+  <!-- Ground line — sand/shore -->
+  <line x1="16" y1="96" x2="104" y2="96" stroke="#d6c9a8" stroke-width="4" stroke-linecap="round"/>
+</svg>

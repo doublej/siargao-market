@@ -1,0 +1,15 @@
+<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+  <title>Siargao Market — S Monogram</title>
+  <!--
+    CONSTRUCTION: S-curve from two G1-continuous cubic beziers.
+    Inflection at geometric center (500,500).
+    Bounding box: x=[280,720] w=440, y=[200,800] h=600. Ratio w/h=0.733.
+    Upper curve opens right, lower opens left — classic S topology.
+    Sunset dot in upper negative space at (375,325), r=44.
+    Stroke-width=64, round caps ensure readability at 16px.
+  -->
+  <path d="M640,200 C400,200 280,325 500,500 C720,675 600,800 360,800"
+        fill="none" stroke="#1a8f8a" stroke-width="64" stroke-linecap="round"/>
+  <!-- Sunset in upper opening -->
+  <circle cx="375" cy="325" r="44" fill="#e87040"/>
+</svg>

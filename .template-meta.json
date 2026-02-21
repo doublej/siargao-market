@@ -1,0 +1,13 @@
+{
+  "template": "typescript/sveltekit",
+  "rendered_at": "2026-02-21T02:47:51.836123+00:00",
+  "context": {
+    "project_name": "siargao-market",
+    "project_slug": "siargao-market",
+    "description": "A SvelteKit application",
+    "author": "JJ",
+    "include_tracking": "y",
+    "mcp_servers": "none",
+    "mcp_scope": "project"
+  }
+}
