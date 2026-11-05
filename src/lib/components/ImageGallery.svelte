@@ -1,10 +1,13 @@
 <script lang="ts">
 import { fade } from 'svelte/transition'
 
-type Props = { images: string[]; onClose: () => void }
-const { images, onClose }: Props = $props()
+type Props = { images: string[]; startIndex?: number; onClose: () => void }
+const { images, startIndex = 0, onClose }: Props = $props()
 
 let index = $state(0)
+$effect(() => {
+  index = startIndex
+})
 
 function prev() {
   index = (index - 1 + images.length) % images.length
@@ -17,6 +20,17 @@ function handleKeydown(e: KeyboardEvent) {
   if (e.key === 'ArrowLeft') prev()
   if (e.key === 'ArrowRight') next()
 }
+
+let touchStartX = 0
+function handleTouchStart(e: TouchEvent) {
+  touchStartX = e.touches[0].clientX
+}
+function handleTouchEnd(e: TouchEvent) {
+  const dx = e.changedTouches[0].clientX - touchStartX
+  if (Math.abs(dx) < 50) return
+  if (dx > 0) prev()
+  else next()
+}
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
@@ -24,7 +38,8 @@ function handleKeydown(e: KeyboardEvent) {
 <div class="overlay" role="dialog" aria-label="Image gallery" transition:fade={{ duration: 150 }}>
 	<button class="backdrop" type="button" onclick={onClose} aria-label="Close gallery"></button>
 
-	<div class="gallery">
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<div class="gallery" ontouchstart={handleTouchStart} ontouchend={handleTouchEnd}>
 		{#key index}
 			<img
 				src={images[index]}
@@ -75,7 +90,7 @@ function handleKeydown(e: KeyboardEvent) {
 		max-width: 90vw;
 		max-height: 85vh;
 		object-fit: contain;
-		border-radius: 8px;
+		border-radius: var(--radius);
 	}
 	.nav {
 		position: absolute;
@@ -107,18 +122,19 @@ function handleKeydown(e: KeyboardEvent) {
 		left: 50%;
 		transform: translateX(-50%);
 		color: white;
-		font-size: 0.875rem;
+		font-family: var(--font-body);
+		font-size: var(--text-sm);
 	}
 	.close {
 		position: absolute;
-		top: 16px;
-		right: 16px;
+		top: max(16px, env(safe-area-inset-top));
+		right: max(16px, env(safe-area-inset-right));
 		background: rgba(0, 0, 0, 0.5);
 		color: white;
 		border: none;
 		font-size: 1.25rem;
-		width: 40px;
-		height: 40px;
+		width: 44px;
+		height: 44px;
 		border-radius: 50%;
 		z-index: 2;
 		display: flex;
@@ -129,6 +145,13 @@ function handleKeydown(e: KeyboardEvent) {
 		background: rgba(0, 0, 0, 0.7);
 	}
 	@media (max-width: 639px) {
+		.gallery {
+			max-width: 100vw;
+		}
+		.gallery img {
+			max-width: 100vw;
+			border-radius: 0;
+		}
 		.nav-prev {
 			left: 8px;
 		}
@@ -136,8 +159,8 @@ function handleKeydown(e: KeyboardEvent) {
 			right: 8px;
 		}
 		.nav {
-			width: 40px;
-			height: 40px;
+			width: 44px;
+			height: 44px;
 			font-size: 1.5rem;
 		}
 	}

@@ -18,21 +18,21 @@
 		overflow: hidden;
 	}
 	.skeleton-image {
-		aspect-ratio: 4 / 3;
-		background: linear-gradient(90deg, var(--color-sand) 25%, var(--color-sand-dark) 50%, var(--color-sand) 75%);
+		height: 200px;
+		background: linear-gradient(90deg, var(--color-sand) 25%, var(--color-sand-warm) 50%, var(--color-sand) 75%);
 		background-size: 200% 100%;
 		animation: shimmer 1.5s infinite;
 	}
 	.skeleton-body {
-		padding: 1rem;
+		padding: var(--space-4);
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		gap: var(--space-2);
 	}
 	.skeleton-line {
 		height: 0.75rem;
-		border-radius: 4px;
-		background: linear-gradient(90deg, var(--color-sand) 25%, var(--color-sand-dark) 50%, var(--color-sand) 75%);
+		border-radius: var(--radius-sm);
+		background: linear-gradient(90deg, var(--color-sand) 25%, var(--color-sand-warm) 50%, var(--color-sand) 75%);
 		background-size: 200% 100%;
 		animation: shimmer 1.5s infinite;
 		width: 100%;

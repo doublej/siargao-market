@@ -25,7 +25,7 @@ preview:
 sync:
     bunx svelte-kit sync
 
-# Launch API (left) + UI (right) in tmux, opens iTerm
+# Launch API (top-left) + UI (top-right) + logs (bottom) in tmux, opens iTerm
 [group('develop')]
 tmux-dev:
     @if tmux has-session -t {{_session}} 2>/dev/null; then \
@@ -34,11 +34,13 @@ tmux-dev:
     else \
         mkdir -p tmp && : > {{_logfile}}; \
         tmux new-session -d -s {{_session}} -c {{_api_dir}}; \
-        tmux send-keys -t {{_session}} 'FB_SCRAPE_DB={{justfile_directory()}}/../../python/fb-scrape/data/fb_scrape.db uv run uvicorn main:app --reload --port 8000 2>&1 | sed "s/^/[API] /" | tee -a {{_logfile}}' Enter; \
+        tmux send-keys -t {{_session}} 'FB_SCRAPE_DB={{justfile_directory()}}/../../python/fb-scrape/data/fb_scrape.db uv run uvicorn main:app --reload --port 8000 2>&1 | awk "{print \"[API] \" \$0; fflush()}" | tee -a {{_logfile}}' Enter; \
         tmux split-window -h -t {{_session}} -c {{justfile_directory()}}; \
-        tmux send-keys -t {{_session}} 'bun run dev 2>&1 | sed "s/^/[UI] /" | tee -a {{_logfile}}' Enter; \
-        tmux select-pane -t {{_session}}:0.0; \
-        echo "Started tmux session '{{_session}}' with API (left) and UI (right)"; \
+        tmux send-keys -t {{_session}} 'bun run dev 2>&1 | awk "{print \"[UI]  \" \$0; fflush()}" | tee -a {{_logfile}}' Enter; \
+        tmux split-window -v -t {{_session}}:0.0 -c {{justfile_directory()}} -l 30%; \
+        tmux send-keys -t {{_session}} 'tail -f {{_logfile}}' Enter; \
+        tmux select-pane -t {{_session}}:0.2; \
+        echo "Started tmux session '{{_session}}' with API, UI, and log tail"; \
         sleep 0.5; \
         osascript -e 'tell application "iTerm" to create window with default profile command "/opt/homebrew/bin/tmux attach -t {{_session}}"'; \
     fi
@@ -100,7 +102,7 @@ typecheck:
 
 [group('quality')]
 test:
-    bun run test --passWithNoTests
+    bun run test --run --passWithNoTests
 
 [group('quality')]
 loc-check:

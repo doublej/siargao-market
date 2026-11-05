@@ -5,18 +5,6 @@ type Props = { children: import('svelte').Snippet }
 const { children }: Props = $props()
 </script>
 
-<header>
-	<div class="header-inner">
-		<div class="brand">
-			<img src="/logo.svg" alt="" class="logo" width="40" height="40" />
-			<div>
-				<h1>Siargao Market</h1>
-				<p class="tagline">Buy, sell, and trade on the island</p>
-			</div>
-		</div>
-	</div>
-</header>
-
 <main>
 	{@render children()}
 </main>
@@ -26,56 +14,25 @@ const { children }: Props = $props()
 </footer>
 
 <style>
-	header {
-		background: linear-gradient(135deg, var(--color-ocean-dark), var(--color-ocean), var(--color-sky));
-		color: white;
-		padding: 1.5rem 1.5rem 1.25rem;
-	}
-	.header-inner {
-		max-width: 1200px;
-		margin: 0 auto;
-	}
-	.brand {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-	}
-	.logo {
-		flex-shrink: 0;
-	}
-	header h1 {
-		font-size: 1.75rem;
-		font-weight: 800;
-		letter-spacing: -0.02em;
-		line-height: 1.1;
-	}
-	.tagline {
-		font-size: 0.9rem;
-		opacity: 0.85;
-		margin-top: 0.15rem;
-	}
 	main {
-		max-width: 1200px;
-		margin: 0 auto;
-		padding: 1.5rem;
+		padding: 0 var(--space-4);
 	}
 	footer {
 		text-align: center;
-		padding: 2rem 1rem;
+		padding: var(--space-6) var(--space-4);
+		padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
 		color: var(--color-text-muted);
-		font-size: 0.8rem;
+		font-family: var(--font-body);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: var(--tracking-wide);
 		border-top: 1px solid var(--color-border);
-		margin-top: 2rem;
+		margin-top: var(--space-6);
 	}
 	@media (max-width: 639px) {
-		header {
-			padding: 1rem 1rem 0.85rem;
-		}
-		header h1 {
-			font-size: 1.35rem;
-		}
-		.tagline {
-			font-size: 0.8rem;
+		main {
+			padding-left: max(var(--space-3), env(safe-area-inset-left));
+			padding-right: max(var(--space-3), env(safe-area-inset-right));
 		}
 	}
 </style>
